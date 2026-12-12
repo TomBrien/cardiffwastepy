@@ -22,19 +22,19 @@ from cardiffwaste import WasteCollections
 address = WasteCollections(123456789012)
 collections = address.get_next_collections()
 
-print(collections["general"]["collection_date"])
+print(collections["general"]["date"])
 # 2022-01-15
 
 ```
 
-Five collection types are currently handled, which are `general`, `recycling`, `food`, `garden` and `hygiene`. These keys will only be present if a collection is scheduled in the next 4 weeks. For scheduled collections, each collection will have the following keys:
+Collection types such as `general`, `glass`, `recycling`, `food`, `garden` and `hygiene` are returned when scheduled in the next 4 weeks. Each collection has the following keys:
 
 | Attribute | Value Type | Description |
 | --- | --- | --- |
-| `type` | `str` | The collection type (`general`, `recycling`, `food`, or `garden`) |
-| `collection_date` | `datetime.date` | Date of next collection |
-| `collection_type` | `str` | `scheduled` or `rescheduled` depending on if planned has been missed |
+| `date` | `datetime.date` | Date of next collection |
+| `type` | `str` | `scheduled` or `rescheduled` |
 | `image` | `str` | URL of a representation of the collection type |
+| `last_update_utc` | `datetime.datetime` | Time the collection details were retrieved |
 
 
 ### Address Search
@@ -61,6 +61,9 @@ address_search("mansion house")
 #  10003566864: 'First Floor Rear, Mansion House, Richmond Road, Roath, Cardiff, CF24 3UN',
 #  10003566865: 'Second Floor, Mansion House, Richmond Road, Roath, Cardiff, CF24 3UN',
 #  200002933742: 'Mansion Shand House, 20 Newport Road, Adamsdown, Cardiff, CF24 0DB'}
+
+address_search("41 CF14 5JW")
+# returns: {100100049406: '41 Morris Avenue, Llanishen, Cardiff, CF14 5JW'}
 ```
 
 
