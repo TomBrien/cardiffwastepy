@@ -6,7 +6,7 @@ on:
     types: ["released"]
 
 env:
-  DEFAULT_PYTHON: 3.9
+  DEFAULT_PYTHON: "3.12"
 
 jobs:
   build_python:
@@ -24,7 +24,7 @@ jobs:
       - name: Build package
         shell: bash
         run: |
-          pip install twine wheel setuptools>=42 build
+          pip install twine wheel "setuptools>=42" build
           python -m build
       - name: Upload package
         shell: bash
