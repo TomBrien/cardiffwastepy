@@ -1,4 +1,5 @@
 """Initiate directory"""
+
 from json import JSONDecodeError
 
 from cardiffwaste.cardiffwaste import (
@@ -10,4 +11,4 @@ from cardiffwaste.cardiffwaste import (
     address_search,
 )
 
-__version__ = "0.2.6"
+__version__ = "0.3.1"
